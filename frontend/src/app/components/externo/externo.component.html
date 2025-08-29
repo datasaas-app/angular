@@ -1,0 +1,77 @@
+<!--[(ngModel)] is a directive that allows us to instantly and reactively update values,
+and the changes are automatically reflected.
+userId is the property I can call from externo.component.ts 
+keyup.enter triggers the cargaUsuario() method when I press Enter-->
+
+<input type="text" [(ngModel)]='userId' (keyup.enter)="cargaUsuario()">
+
+<!--Since it takes a bit of time to fetch data from the external backend, 
+I set the default value of the property to false inside the function, 
+and while it's false, I display a loading message-->
+
+<div *ngIf="!user">
+    cargando...
+</div>
+<!--if the user property is true, that is, it has something in it-->
+<div *ngIf="user">
+    <img src="{{user.avatar}}" width="200" />
+    <h2>{{user.first_name + ' ' + user.last_name}}</h2>
+</div>
+
+<!--Pipes are an Angular tool that allows us to visually transform information, for example, 
+    change text to upper or lower case, or format it as date and time 
+PIPE | date: 'fullDate'
+| With this I tell you that I am going to make a pipe
+PLACE THE PIPE IN APPMODULE SO IT CAN WALK IN ALL VIEWS-->
+{{fecha | date: 'dd/mm/yy'}}
+<!--uppercase capital-->
+<br> {{fecha | date: 'fullDate' | uppercase}}
+<!--lowercase lower case-->
+<br> {{'HELLO WORLD USING PIPE' | lowercase}}
+<!--pipe personalized-->
+<br> {{4 | calculadora: 2}}
+
+
+<div *ngIf="usuario_guardado">
+    <h2>The user has been saved successfully</h2>
+    <h3>{{usuario_guardado.name}}</h3>
+    <h4>{{usuario_guardado.job}}</h4>
+</div>
+
+<hr>
+
+<h2>Create user</h2>
+<!--#newUser tells Angular that we are working with a form and assigns the name 'newUser' to it.
+    ="ngForm" declares this as an Angular form, 
+    ngSubmit is the submit event, 
+    onSubmit is the function defined in externo.component.ts, 
+    and we're passing the entire Angular-style form as a parameter.-->
+<form #newUser="ngForm" (ngSubmit)="onSubmit(newUser)">
+
+    <p>
+        <label for="name">Name</label>
+       <!--#name="ngModel" tells Angular this is an input controlled by Angular and it's called 'name' as a ngModel.
+        ..[(ngModel)] is a directive that enables instant, two-way data binding.
+        new_user.name is an object property being bound.-->
+
+        <input type="text" name="name" #name="ngModel" [(ngModel)]="new_user.name" required/>
+      <!--name.touched checks if the field has been touched.
+    name.valid checks if the field is valid (i.e., not empty).-->
+        <span *ngIf="name.touched && !name.valid">
+            The name is not valid
+        </span>
+    </p>
+
+    <p>
+        <label for="job">Job</label>
+        <input type="text" name="job" #job="ngModel" [(ngModel)]="new_user.job" required/>
+        <span *ngIf="job.touched && !job.valid">
+            The work is not valid
+        </span>
+    </p>
+
+    <input type="submit" value="Save user" [disabled]="!newUser.form.valid">
+
+</form>
+
+

@@ -1,0 +1,17 @@
+<h1>hola mundo</h1>
+{{title}}
+
+<nav>
+    <!--[routerLink] is an attribute directive provided by the router that defines the route to navigate to ['/home']
+    [routerLinkActive] is a directive that adds a class ['active'] when the link is clicked, and this class has some styles -->
+    <a [routerLink]="['/home']" [routerLinkActive]="['active']">Home</a> &nbsp;
+    <a [routerLink]="['/about']" [routerLinkActive]="['active']">About</a> &nbsp;
+</nav>
+
+<!-- this gives me the magic to make the routes work
+The <router-outlet> tells the router where to display routed views.
+RouterOutlet is one of the router directives that was available
+to the AppComponent because AppModule imports AppRoutingModule
+which exported RouterModule -->
+
+<router-outlet></router-outlet>

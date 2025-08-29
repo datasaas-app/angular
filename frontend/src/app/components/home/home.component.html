@@ -1,0 +1,41 @@
+<p>home works!</p>
+{{title}}
+<!-- <app-about></app-about> -->
+ <div *ngFor="let user of user">
+ {{user.nombre}}
+ 
+<div *ngIf="user.nombre === 'Adrian'; else noIdentificado"> <!--not identified-->
+   <h1>Es programador</h1>
+</div>
+<!--with the else it directs me here through the variable and the pad #notIdentified-->
+<ng-template #noIdentificado>
+   <p>It's not Adrian</p>
+</ng-template>
+</div>
+<!-- [(ngModel)] is a directive that allows for instant and reactive changes,
+     so that updates are automatically reflected. -->
+<input type="text" [(ngModel)]="title">
+<br><br>
+<input type="button" value="darle click" (click)="onClick()">
+
+<br><br>
+<input type="text" (blur)="onblur()" (keyup.enter)="onKey()">
+<br><br>
+<input type="text" [(ngModel)]="color">
+
+<ul [ngSwitch]="color">
+   <!-- If the property 'color' is yellow, it enters here. -->
+   <li *ngSwitchCase="'yellow'">
+       <!-- ngStyle is the directive for applying styles. -->
+       The predominant color is <span [ngStyle]="{'background': color}">yellow</span>.
+   </li>
+   <li *ngSwitchCase="'red'">
+       The predominant color is <span [ngStyle]="{'background': color}">red</span>.
+   </li>
+   <li *ngSwitchCase="'blue'">
+       The predominant color is <span [ngStyle]="{'background': color}">blue</span>.
+   </li>
+   <li *ngSwitchCase="'orange'">
+       The predominant color is <span [ngStyle]="{'background': color}">orange</span>.
+   </li>
+</ul>
